@@ -30,8 +30,8 @@ MANIFEST = "manifest.json"
 RUNTIME = "biolab-runtime.js"
 
 ALLOWED_EXTENSIONS = {
-    ".html", ".js", ".mjs", ".css", ".json", ".svg", ".png", ".jpg", ".jpeg",
-    ".gif", ".webp", ".woff", ".woff2", ".txt", ".md", ".csv", ".tsv", ".fasta", ".fa",
+    ".html", ".js", ".css", ".json", ".svg", ".png", ".jpg", ".jpeg",
+    ".gif", ".webp", ".woff", ".woff2", ".txt", ".md",
 }
 MAX_FILES = 200
 MAX_FILE_BYTES = 5 * 1024 * 1024
@@ -157,7 +157,7 @@ def check_files(files: Dict[str, bytes], manifest: Optional[dict], result: Valid
             result.add(Issue("file-type", "/", f"File type '{suffix or '(none)'}' is not allowed.", file=name))
         if len(data) > MAX_FILE_BYTES:
             result.add(Issue("file-too-large", "/", "File is larger than 5 MB.", file=name))
-        if suffix in (".html", ".css", ".js", ".mjs"):
+        if suffix in (".html", ".css", ".js"):
             check_text_file(name, suffix, data, result)
 
     if RUNTIME not in files:
@@ -187,7 +187,7 @@ def check_text_file(name: str, suffix: str, data: bytes, result: ValidationResul
     if patterns.search(text) or (suffix == ".html" and EXTERNAL_CSS.search(text)):
         result.add(Issue("external-resource", "/",
                          "Packages must be self-contained; external URLs are blocked by the host.", file=name))
-    if suffix in (".js", ".mjs", ".html") and NETWORK_JS.search(text):
+    if suffix in (".js", ".html") and NETWORK_JS.search(text):
         result.add(Issue("network-api", "/",
                          "Network APIs (fetch, XMLHttpRequest, WebSocket...) are blocked inside the host sandbox.",
                          severity="warning", file=name))
