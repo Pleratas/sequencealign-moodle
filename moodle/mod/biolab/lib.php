@@ -38,11 +38,10 @@ function biolab_supports($feature) {
         case FEATURE_SHOW_DESCRIPTION:
         case FEATURE_COMPLETION_TRACKS_VIEWS:
         case FEATURE_GRADE_HAS_GRADE:
+        case FEATURE_BACKUP_MOODLE2:
             return true;
         case FEATURE_MOD_PURPOSE:
             return MOD_PURPOSE_INTERACTIVECONTENT;
-        case FEATURE_BACKUP_MOODLE2:
-            return false;
         default:
             return null;
     }

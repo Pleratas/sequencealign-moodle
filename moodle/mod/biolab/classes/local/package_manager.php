@@ -240,6 +240,26 @@ class package_manager {
     }
 
     /**
+     * Rebuilds the installable zip of a package from its stored files (used by backup).
+     *
+     * @param stdClass $package biolab_package record
+     * @param string $zippath where to write the archive
+     * @return bool
+     */
+    public static function export_zip(stdClass $package, string $zippath): bool {
+        $files = [];
+        $stored = get_file_storage()->get_area_files(context_system::instance()->id, 'mod_biolab', 'package',
+            $package->id, 'filepath, filename', false);
+        foreach ($stored as $file) {
+            $files[ltrim($file->get_filepath(), '/') . $file->get_filename()] = $file;
+        }
+        if (!$files) {
+            return false;
+        }
+        return (bool)get_file_packer('application/zip')->archive_to_pathname($files, $zippath);
+    }
+
+    /**
      * Decoded manifest of an installed package.
      *
      * @param stdClass $package biolab_package record
