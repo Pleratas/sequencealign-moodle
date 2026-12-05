@@ -1,0 +1,28 @@
+.path-mod-biolab .biolab-frame {
+    display: block;
+    width: 100%;
+    min-height: 400px;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    background: #ffffff;
+}
+
+.path-mod-biolab .biolab-status {
+    min-height: 1.5em;
+    margin-top: 6px;
+}
+
+.path-mod-biolab .biolab-package-help {
+    margin: 0 0 1rem 25%;
+    font-size: 0.9rem;
+    color: #495057;
+}
+
+.path-mod-biolab .biolab-package-help dt {
+    font-family: monospace;
+    font-weight: 600;
+}
+
+.path-mod-biolab textarea.biolab-config {
+    font-family: monospace;
+}

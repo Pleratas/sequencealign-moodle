@@ -69,3 +69,8 @@ def test_json_equal_keeps_booleans_apart():
     assert json_equal(1, 1.0)
     assert not json_equal(True, 1)
     assert json_equal({"a": [1, False]}, {"a": [1.0, False]})
+
+
+def test_host_plugin_ships_the_same_schema():
+    host_copy = paths.sdk_dir().parent / "moodle" / "mod" / "biolab" / "schema" / "manifest.schema.json"
+    assert host_copy.read_bytes() == paths.sdk_file("manifest.schema.json").read_bytes()

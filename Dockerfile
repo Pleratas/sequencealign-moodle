@@ -9,4 +9,7 @@ RUN install_packages python3 && \
 # Legacy plugin from course paper 1 (kept for comparison).
 COPY --chown=1001:0 legacy/local/sequencealign /opt/bitnami/moodle/local/sequencealign
 
+# BioLab host activity plugin.
+COPY --chown=1001:0 moodle/mod/biolab /opt/bitnami/moodle/mod/biolab
+
 USER 1001
