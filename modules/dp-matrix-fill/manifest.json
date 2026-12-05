@@ -1,0 +1,94 @@
+{
+  "id": "dp-matrix-fill",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "title": "Fill the alignment matrix",
+  "description": "Students fill in the dynamic programming matrix of the Needleman-Wunsch or Smith-Waterman algorithm by hand. Every cell is checked; with error-carried-forward grading a cell counts as correct when it follows from the student's own neighbouring values.",
+  "language": "en",
+  "authors": ["Justinas Tomkevičius"],
+  "license": "GPL-3.0-or-later",
+  "topics": ["sequence-alignment", "dynamic-programming", "needleman-wunsch", "smith-waterman"],
+  "entry": "index.html",
+  "grading": {
+    "maxScore": 10,
+    "passScore": 6
+  },
+  "configSchema": {
+    "type": "object",
+    "properties": {
+      "seq1": {
+        "type": "string",
+        "title": "Sequence 1 (rows)",
+        "description": "Leave both sequences empty to give every student random sequences.",
+        "default": "",
+        "maxLength": 8,
+        "pattern": "^[ACGTUacgtu]*$"
+      },
+      "seq2": {
+        "type": "string",
+        "title": "Sequence 2 (columns)",
+        "default": "",
+        "maxLength": 8,
+        "pattern": "^[ACGTUacgtu]*$"
+      },
+      "length": {
+        "type": "integer",
+        "title": "Length of random sequences",
+        "default": 4,
+        "minimum": 3,
+        "maximum": 7
+      },
+      "algorithm": {
+        "type": "string",
+        "title": "Algorithm",
+        "description": "nw = Needleman-Wunsch (global), sw = Smith-Waterman (local).",
+        "default": "nw",
+        "enum": ["nw", "sw"]
+      },
+      "match": {
+        "type": "integer",
+        "title": "Match score",
+        "default": 1,
+        "minimum": -10,
+        "maximum": 10
+      },
+      "mismatch": {
+        "type": "integer",
+        "title": "Mismatch score",
+        "default": -1,
+        "minimum": -10,
+        "maximum": 10
+      },
+      "gap": {
+        "type": "integer",
+        "title": "Gap penalty",
+        "default": -2,
+        "minimum": -10,
+        "maximum": 0
+      },
+      "prefillBorders": {
+        "type": "boolean",
+        "title": "Fill the first row and column in advance",
+        "default": true
+      },
+      "grading": {
+        "type": "string",
+        "title": "Grading",
+        "description": "carryForward = a cell is correct if it follows from the student's own neighbours; strict = it must equal the correct matrix.",
+        "default": "carryForward",
+        "enum": ["carryForward", "strict"]
+      },
+      "showHints": {
+        "type": "boolean",
+        "title": "Explain the selected cell",
+        "default": true
+      },
+      "allowNewTask": {
+        "type": "boolean",
+        "title": "Students may start a new random task",
+        "description": "The gradebook keeps the best result.",
+        "default": true
+      }
+    }
+  }
+}

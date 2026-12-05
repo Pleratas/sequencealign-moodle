@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Fill the alignment matrix</title>
+    <link rel="stylesheet" href="biolab-ui.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main id="app" class="bl-app">
+        <h1 class="bl-title" data-i18n="title"></h1>
+        <p class="bl-lead" data-i18n="lead"></p>
+
+        <div class="bl-explain">
+            <h3 id="algo-name"></h3>
+            <p id="algo-rule"></p>
+            <p class="formula" id="formula"></p>
+        </div>
+
+        <div class="bl-summary">
+            <div><div class="bl-label" data-i18n="sequences"></div><div class="bl-value" id="sequences"></div></div>
+            <div><div class="bl-label" data-i18n="scoring"></div><div class="bl-value" id="scoring"></div></div>
+        </div>
+
+        <div class="bl-card">
+            <div class="bl-scroll"><table id="matrix" class="fill-matrix"></table></div>
+            <p id="hint" class="hint" aria-live="polite"></p>
+            <div class="bl-toolbar">
+                <button id="check" class="bl-btn" type="button" data-i18n="check"></button>
+                <button id="new" class="bl-btn bl-secondary" type="button" data-i18n="newTask"></button>
+                <label class="toggle" id="solution-toggle" hidden><input id="solution" type="checkbox"> <span data-i18n="showSolution"></span></label>
+                <span id="progress" class="bl-pill"></span>
+            </div>
+            <p id="feedback" class="bl-feedback" aria-live="polite"></p>
+            <pre id="alignment" class="alignment" hidden></pre>
+        </div>
+    </main>
+    <script src="biolab-runtime.js"></script>
+    <script src="alignment.js"></script>
+    <script src="logic.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+/* Matrix filling module; the shared look comes from biolab-ui.css. */
+
+.formula {
+    font-family: var(--bl-mono);
+    font-size: 14px;
+    white-space: pre-wrap;
+}
+
+.fill-matrix {
+    border-collapse: separate;
+    border-spacing: 4px;
+    background: var(--bl-surface);
+    padding: 10px;
+    border-radius: var(--bl-radius);
+    margin: 0 auto;
+}
+
+.fill-matrix th,
+.fill-matrix td {
+    width: 58px;
+    height: 52px;
+    text-align: center;
+    vertical-align: middle;
+    border-radius: 8px;
+    font-family: var(--bl-mono);
+    font-size: 16px;
+}
+
+.fill-matrix th:not([class]) {
+    background: #e2e8f0;
+}
+
+.fill-matrix td.given {
+    background: #e2e8f0;
+    color: var(--bl-muted);
+    font-weight: 700;
+}
+
+.fill-matrix td.fill {
+    background: #ffffff;
+    border: 2px solid var(--bl-border);
+    position: relative;
+    padding: 2px;
+}
+
+.fill-matrix td.neighbour {
+    outline: 3px solid #f59e0b;
+    outline-offset: -1px;
+}
+
+.fill-matrix input {
+    width: 100%;
+    border: 0;
+    background: transparent;
+    text-align: center;
+    font: inherit;
+    font-weight: 700;
+    padding: 4px 0;
+}
+
+.fill-matrix input:focus {
+    outline: 2px solid var(--bl-primary);
+    border-radius: 4px;
+}
+
+.fill-matrix input:disabled {
+    color: inherit;
+}
+
+.fill-matrix .solution {
+    display: none;
+    font-weight: 700;
+}
+
+.fill-matrix.show-solution .solution {
+    display: block;
+}
+
+.fill-matrix.show-solution input,
+.fill-matrix.show-solution .note {
+    display: none;
+}
+
+.fill-matrix .note {
+    display: block;
+    font-size: 10px;
+    line-height: 1.1;
+    color: var(--bl-bad);
+    font-family: system-ui, sans-serif;
+}
+
+.fill-matrix td.ok {
+    background: var(--bl-ok-bg);
+    border-color: var(--bl-ok);
+}
+
+.fill-matrix td.bad {
+    background: var(--bl-bad-bg);
+    border-color: var(--bl-bad);
+}
+
+.hint {
+    min-height: 3em;
+    margin: 8px 0 0;
+}
+
+.toggle {
+    font-size: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.alignment {
+    margin: 0;
+    background: var(--bl-surface);
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-family: var(--bl-mono);
+    font-size: 16px;
+    width: max-content;
+}
