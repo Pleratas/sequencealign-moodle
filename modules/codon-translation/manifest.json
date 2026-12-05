@@ -1,0 +1,62 @@
+{
+  "id": "codon-translation",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "title": "Codon translation",
+  "description": "Students read an mRNA (or DNA coding strand) in triplets and choose the amino acid for every codon using the standard genetic code. Each correctly translated codon earns an equal share of the score.",
+  "language": "en",
+  "authors": ["Justinas Tomkevičius"],
+  "license": "GPL-3.0-or-later",
+  "topics": ["translation", "genetic-code", "codons", "protein-synthesis"],
+  "entry": "index.html",
+  "grading": {
+    "maxScore": 10,
+    "passScore": 6
+  },
+  "configSchema": {
+    "type": "object",
+    "properties": {
+      "sequence": {
+        "type": "string",
+        "title": "Sequence to translate",
+        "description": "Leave empty to give every student a random reading frame (AUG ... stop). T and U are both accepted.",
+        "default": "",
+        "maxLength": 120,
+        "pattern": "^[ACGTUacgtu]*$"
+      },
+      "codons": {
+        "type": "integer",
+        "title": "Codons in a random reading frame",
+        "description": "Counts the start and the stop codon.",
+        "default": 8,
+        "minimum": 4,
+        "maximum": 20
+      },
+      "display": {
+        "type": "string",
+        "title": "Show the sequence as",
+        "description": "mrna = RNA with U; dna = DNA coding strand with T.",
+        "default": "mrna",
+        "enum": ["mrna", "dna"]
+      },
+      "notation": {
+        "type": "string",
+        "title": "Amino acid notation",
+        "description": "three = Ala, Gly ...; one = A, G ...",
+        "default": "three",
+        "enum": ["three", "one"]
+      },
+      "showTable": {
+        "type": "boolean",
+        "title": "Show the codon table",
+        "default": true
+      },
+      "allowNewTask": {
+        "type": "boolean",
+        "title": "Students may start a new random task",
+        "description": "The gradebook keeps the best result, so repeated tasks let students practise until they succeed.",
+        "default": true
+      }
+    }
+  }
+}

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Codon translation</title>
+    <link rel="stylesheet" href="biolab-ui.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main id="app" class="bl-app">
+        <h1 class="bl-title" data-i18n="title"></h1>
+        <p class="bl-lead" data-i18n="lead"></p>
+
+        <div class="bl-explain">
+            <h3 data-i18n="howTitle"></h3>
+            <p data-i18n="how1"></p>
+            <p data-i18n="how2"></p>
+        </div>
+
+        <div class="bl-card">
+            <h3 id="seq-title"></h3>
+            <div class="bl-scroll"><div id="sequence" class="bl-sequence strand"></div></div>
+            <div id="codons" class="codons"></div>
+            <div class="bl-toolbar">
+                <button id="check" class="bl-btn" type="button" data-i18n="check"></button>
+                <button id="new" class="bl-btn bl-secondary" type="button" data-i18n="newTask"></button>
+                <span id="progress" class="bl-pill"></span>
+            </div>
+            <p id="feedback" class="bl-feedback" aria-live="polite"></p>
+            <div id="protein-box" hidden>
+                <h3 data-i18n="protein"></h3>
+                <div id="protein" class="bl-sequence"></div>
+            </div>
+        </div>
+
+        <div id="table-card" class="bl-card">
+            <h3 data-i18n="tableTitle"></h3>
+            <p class="bl-lead" data-i18n="tableHint"></p>
+            <div class="bl-scroll"><table id="table" class="codon-table"></table></div>
+        </div>
+    </main>
+    <script src="biolab-runtime.js"></script>
+    <script src="logic.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
