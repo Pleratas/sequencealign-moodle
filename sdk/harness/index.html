@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>BioLab preview</title>
+    <link rel="stylesheet" href="/harness/harness.css">
+</head>
+<body>
+    <header>
+        <strong>BioLab preview</strong>
+        <span id="module-title"></span>
+        <span id="validation" class="badge"></span>
+    </header>
+    <div class="layout">
+        <aside>
+            <h2>Activity configuration</h2>
+            <textarea id="config" spellcheck="false"></textarea>
+            <div class="buttons">
+                <button id="apply" type="button">Reload module</button>
+                <button id="defaults" type="button" class="secondary">Defaults</button>
+                <button id="clear-state" type="button" class="secondary">Clear saved state</button>
+            </div>
+            <h2>Last result</h2>
+            <div id="score">No score submitted yet.</div>
+            <h2>Validation</h2>
+            <ul id="issues"></ul>
+            <h2>Messages</h2>
+            <ol id="log"></ol>
+        </aside>
+        <main>
+            <iframe id="frame" title="Module" sandbox="allow-scripts"></iframe>
+        </main>
+    </div>
+    <script src="/harness/harness.js"></script>
+</body>
+</html>
