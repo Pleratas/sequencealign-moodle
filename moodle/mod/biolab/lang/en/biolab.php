@@ -54,6 +54,7 @@ $string['packagemissing'] = 'The package of this activity is no longer installed
 $string['pluginadministration'] = 'BioLab administration';
 $string['pluginname'] = 'BioLab';
 $string['previewmode'] = 'Preview mode: you can try the module, but results are not saved.';
+$string['progresssaved'] = 'Activity completed: your progress has been saved.';
 $string['privacy:metadata'] = 'The BioLab plugin stores learner state and results of BioLab activities.';
 $string['report'] = 'Results';
 $string['revision'] = 'Revision';
