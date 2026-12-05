@@ -52,7 +52,11 @@ original `local_sequencealign` plugin from that paper is kept in
 * Package code never runs on the server; the host only stores JSON state and
   scores, with size limits, through Moodle web services.
 * Packages are validated twice, by `biolab validate` and again by the host on
-  upload, with the same JSON Schema subset in Python and PHP.
+  upload. Both use the same manifest schema file (a test keeps the copies
+  identical) with a JSON Schema subset implemented in Python and in PHP.
+* Scores are computed in the browser, as in H5P, so a determined student could
+  send a forged result; BioLab is meant for practice and formative assessment,
+  not for exams.
 
 ## Modules
 
