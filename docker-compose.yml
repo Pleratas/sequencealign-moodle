@@ -1,7 +1,7 @@
 services:
   mariadb:
     image: bitnamilegacy/mariadb:10.11
-    container_name: sequencealign-mariadb
+    container_name: biolab-mariadb
     environment:
       - MARIADB_ROOT_PASSWORD=rootpassword
       - MARIADB_DATABASE=bitnami_moodle
@@ -12,7 +12,7 @@ services:
 
   moodle:
     build: .
-    container_name: sequencealign-moodle
+    container_name: biolab-moodle
     ports:
       - "8080:8080"
       - "8443:8443"
@@ -25,7 +25,7 @@ services:
       - MOODLE_USERNAME=admin
       - MOODLE_PASSWORD=Admin123!
       - MOODLE_EMAIL=admin@example.com
-      - MOODLE_SITE_NAME=Sequence Alignment Moodle
+      - MOODLE_SITE_NAME=BioLab Moodle
       - ALLOW_EMPTY_PASSWORD=no
     depends_on:
       - mariadb

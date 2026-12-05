@@ -1,12 +1,12 @@
-FROM bitnamilegacy/moodle:latest
+FROM bitnamilegacy/moodle:5.0.1
 
 USER root
 
-# Install Python for the sequence alignment backend.
+# Python is only needed by the legacy local_sequencealign plugin (course paper 1).
 RUN install_packages python3 && \
     ln -sf /usr/bin/python3 /usr/bin/python
 
-# Copy the Moodle plugin into the Moodle local plugins directory.
-COPY --chown=1001:0 local/sequencealign /opt/bitnami/moodle/local/sequencealign
+# Legacy plugin from course paper 1 (kept for comparison).
+COPY --chown=1001:0 legacy/local/sequencealign /opt/bitnami/moodle/local/sequencealign
 
 USER 1001
