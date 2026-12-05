@@ -47,6 +47,7 @@ SAFE_PATH = re.compile(r"^[A-Za-z0-9_-][A-Za-z0-9._-]*(/[A-Za-z0-9_-][A-Za-z0-9.
 EXTERNAL_HTML = re.compile(r"""(?:src|href)\s*=\s*["']\s*(?:https?:)?//""", re.IGNORECASE)
 EXTERNAL_CSS = re.compile(r"""(?:url\(\s*["']?\s*(?:https?:)?//|@import\s+["']?(?:https?:)?//)""", re.IGNORECASE)
 EXTERNAL_JS = re.compile(r"""(?:import\s*(?:[^'"]*from\s*)?\(?\s*["'](?:https?:)?//|importScripts\s*\()""")
+HTML_FORM = re.compile(r"<form\b", re.IGNORECASE)
 NETWORK_JS = re.compile(r"""\b(?:fetch\s*\(|XMLHttpRequest|WebSocket|EventSource|navigator\.sendBeacon)""")
 
 
@@ -197,6 +198,10 @@ def check_text_file(name: str, suffix: str, data: bytes, result: ValidationResul
     if patterns.search(text) or (suffix == ".html" and EXTERNAL_CSS.search(text)):
         result.add(Issue("external-resource", "/",
                          "Packages must be self-contained; external URLs are blocked by the host.", file=name))
+    if suffix == ".html" and HTML_FORM.search(text):
+        result.add(Issue("form-submit", "/",
+                         "Forms cannot be submitted inside the host sandbox; handle button clicks in JavaScript.",
+                         severity="warning", file=name))
     if suffix in (".js", ".html") and NETWORK_JS.search(text):
         result.add(Issue("network-api", "/",
                          "Network APIs (fetch, XMLHttpRequest, WebSocket...) are blocked inside the host sandbox.",

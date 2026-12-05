@@ -62,6 +62,14 @@ def test_external_resources_and_file_types(template_module):
     assert [w.code for w in result.warnings] == ["network-api"]
 
 
+def test_forms_are_a_warning(template_module):
+    index = template_module / "index.html"
+    index.write_text(index.read_text(encoding="utf-8").replace("<main", "<form><main").replace("</main>", "</main></form>"),
+                     encoding="utf-8")
+    result = validate_package(template_module)
+    assert result.valid and [w.code for w in result.warnings] == ["form-submit"]
+
+
 def test_outdated_runtime_is_a_warning(template_module):
     (template_module / "biolab-runtime.js").write_text("// old", encoding="utf-8")
     result = validate_package(template_module)
