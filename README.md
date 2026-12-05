@@ -39,7 +39,9 @@ original `local_sequencealign` plugin from that paper is kept in
 * **Host plugin** (`moodle/mod/biolab/`): package library (Site administration
   > Plugins > Activity modules > BioLab), activity form with configuration
   validated against the package schema, player, attempt storage, gradebook,
-  completion and a teacher report.
+  completion, a teacher report, backup and restore (also duplicate, import
+  and the recycle bin) and the Privacy API (export and deletion of learner
+  attempts).
 * **CLI** (`cli/`): the author's toolchain, written in Python without
   dependencies.
 
@@ -54,6 +56,13 @@ original `local_sequencealign` plugin from that paper is kept in
 * Packages are validated twice, by `biolab validate` and again by the host on
   upload. Both use the same manifest schema file (a test keeps the copies
   identical) with a JSON Schema subset implemented in Python and in PHP.
+* A course backup carries the package of each activity, because packages
+  live in the site-wide library. On restore an installed package with the
+  same id is always reused and never changed; a missing package is installed
+  from the backup only if the restoring user has
+  `mod/biolab:managepackages`, otherwise the activity is restored without it
+  and a warning is logged. A teacher's restore therefore cannot alter the
+  site library.
 * Scores are computed in the browser, as in H5P, so a determined student could
   send a forged result; BioLab is meant for practice and formative assessment,
   not for exams.
