@@ -263,6 +263,19 @@ class package_manager {
     }
 
     /**
+     * Pass mark suggested by the package, as a fraction of the maximum score.
+     *
+     * @param stdClass $manifest
+     * @return float|null null when the package is not graded or sets no pass mark
+     */
+    public static function pass_fraction(stdClass $manifest): ?float {
+        if (!isset($manifest->grading->passScore, $manifest->grading->maxScore)) {
+            return null;
+        }
+        return (float)$manifest->grading->passScore / (float)$manifest->grading->maxScore;
+    }
+
+    /**
      * Default configuration built from the field defaults.
      *
      * @param stdClass $manifest

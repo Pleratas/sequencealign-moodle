@@ -75,6 +75,7 @@ class mod_biolab_mod_form extends moodleform_mod {
                 'fields' => $fields,
                 'description' => $manifest->description ?? '',
                 'graded' => isset($manifest->grading),
+                'passfraction' => package_manager::pass_fraction($manifest),
             ];
         }
         $mform->addElement('html', html_writer::div('', 'biolab-package-help', [

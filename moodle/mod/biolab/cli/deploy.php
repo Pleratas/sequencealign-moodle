@@ -79,6 +79,9 @@ $report = [
 
 if ($options['course']) {
     $course = $DB->get_record('course', ['id' => $options['course']], '*', MUST_EXIST);
+    $manifest = package_manager::manifest($package);
+    $grade = isset($manifest->grading) ? 100 : 0;
+    $passfraction = package_manager::pass_fraction($manifest);
     $moduleinfo = (object)[
         'modulename' => 'biolab',
         'module' => $DB->get_field('modules', 'id', ['name' => 'biolab'], MUST_EXIST),
@@ -89,8 +92,11 @@ if ($options['course']) {
         'introeditor' => ['text' => '', 'format' => FORMAT_HTML, 'itemid' => 0],
         'packageid' => $package->id,
         'config' => '',
-        'grade' => isset(package_manager::manifest($package)->grading) ? 100 : 0,
+        'grade' => $grade,
     ];
+    if ($grade && $passfraction !== null) {
+        $moduleinfo->gradepass = round($passfraction * $grade, 2);
+    }
     $created = create_module($moduleinfo);
     $report['activity'] = [
         'cmid' => (int)$created->coursemodule,
