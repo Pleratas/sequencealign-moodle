@@ -1,0 +1,61 @@
+{
+  "id": "orf-finder",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "title": "ORF finder",
+  "description": "Students look for open reading frames in a DNA sequence: they mark the start and the stop codon of every ORF in the three forward or all six reading frames. The answer is scored with the F1 measure (precision and recall of the marked ORFs), as gene predictions are evaluated.",
+  "language": "en",
+  "authors": ["Justinas Tomkevičius"],
+  "license": "GPL-3.0-or-later",
+  "topics": ["open-reading-frames", "reading-frames", "gene-finding", "reverse-complement"],
+  "entry": "index.html",
+  "grading": {
+    "maxScore": 10,
+    "passScore": 6
+  },
+  "configSchema": {
+    "type": "object",
+    "properties": {
+      "sequence": {
+        "type": "string",
+        "title": "DNA sequence",
+        "description": "Leave empty to give every student a random sequence with one to three ORFs.",
+        "default": "",
+        "maxLength": 150,
+        "pattern": "^[ACGTUacgtu]*$"
+      },
+      "length": {
+        "type": "integer",
+        "title": "Length of a random sequence",
+        "default": 60,
+        "minimum": 30,
+        "maximum": 120
+      },
+      "frames": {
+        "type": "string",
+        "title": "Reading frames",
+        "description": "forward = frames +1, +2, +3; both = also -1, -2, -3 on the reverse complement.",
+        "default": "both",
+        "enum": ["both", "forward"]
+      },
+      "minCodons": {
+        "type": "integer",
+        "title": "Minimum ORF length (codons before the stop codon)",
+        "default": 4,
+        "minimum": 1,
+        "maximum": 30
+      },
+      "highlightCodons": {
+        "type": "boolean",
+        "title": "Highlight start and stop codons",
+        "default": true
+      },
+      "allowNewTask": {
+        "type": "boolean",
+        "title": "Students may start a new random task",
+        "description": "The gradebook keeps the best result.",
+        "default": true
+      }
+    }
+  }
+}

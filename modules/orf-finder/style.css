@@ -1,0 +1,168 @@
+/* ORF finder; the shared look comes from biolab-ui.css. */
+
+:root {
+    --base: 13px;   /* width of one base, so codons line up under the strand */
+}
+
+.rules {
+    margin: 0;
+    padding-left: 20px;
+}
+
+.rules li {
+    margin-bottom: 3px;
+}
+
+.frames {
+    font-family: var(--bl-mono);
+    width: max-content;
+}
+
+.strand-group {
+    margin-bottom: 14px;
+}
+
+.row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 4px;
+}
+
+.row-label {
+    width: 120px;
+    flex: none;
+    font-family: system-ui, sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--bl-muted);
+}
+
+.strand-row .row-label {
+    color: var(--bl-text);
+}
+
+.bases {
+    display: flex;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.bases span {
+    flex: none;
+    width: var(--base);
+    text-align: center;
+}
+
+.codon-line {
+    display: flex;
+}
+
+.spacer {
+    flex: none;
+}
+
+.codon {
+    flex: none;
+    width: calc(3 * var(--base));
+    padding: 3px 0;
+    border: 1px solid var(--bl-border);
+    background: #ffffff;
+    font-family: var(--bl-mono);
+    font-size: 11px;
+    cursor: pointer;
+    color: var(--bl-text);
+}
+
+.codon:hover {
+    background: #e0f2fe;
+}
+
+.codon.start {
+    background: #bbf7d0;
+    font-weight: 700;
+}
+
+.codon.stop {
+    background: #fecaca;
+    font-weight: 700;
+}
+
+.codon.marked {
+    background: #fde68a;
+    border-color: #d97706;
+}
+
+.codon.first {
+    border-left-width: 3px;
+}
+
+.codon.last {
+    border-right-width: 3px;
+}
+
+.codon.pending {
+    outline: 3px solid var(--bl-primary);
+    outline-offset: -2px;
+}
+
+.codon.ok {
+    background: var(--bl-ok-bg);
+    border-color: var(--bl-ok);
+}
+
+.codon.bad {
+    background: var(--bl-bad-bg);
+    border-color: var(--bl-bad);
+}
+
+.codon.missed {
+    outline: 2px dashed var(--bl-ok);
+    outline-offset: -3px;
+}
+
+.legend-start {
+    background: #bbf7d0 !important;
+}
+
+.legend-stop {
+    background: #fecaca !important;
+}
+
+.legend-marked {
+    background: #fde68a !important;
+}
+
+.status {
+    min-height: 1.5em;
+    margin: 6px 0 10px;
+}
+
+.marks {
+    padding-left: 20px;
+    margin: 0 0 6px;
+}
+
+.marks li {
+    margin-bottom: 4px;
+}
+
+.marks li.empty {
+    color: var(--bl-muted);
+    list-style: none;
+    margin-left: -20px;
+}
+
+.marks li.ok {
+    color: var(--bl-ok);
+    font-weight: 600;
+}
+
+.marks li.bad {
+    color: var(--bl-bad);
+    font-weight: 600;
+}
+
+.bl-btn.small {
+    padding: 2px 8px;
+    font-size: 12px;
+}

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ORF finder</title>
+    <link rel="stylesheet" href="biolab-ui.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main id="app" class="bl-app">
+        <h1 class="bl-title" data-i18n="title"></h1>
+        <p class="bl-lead" data-i18n="lead"></p>
+
+        <div class="bl-explain">
+            <h3 data-i18n="rulesTitle"></h3>
+            <ul id="rules" class="rules"></ul>
+        </div>
+
+        <div class="bl-card">
+            <div class="bl-legend" id="legend">
+                <span class="legend-start" data-i18n="legendStart"></span>
+                <span class="legend-stop" data-i18n="legendStop"></span>
+                <span class="legend-marked" data-i18n="legendMarked"></span>
+            </div>
+            <div class="bl-scroll"><div id="frames" class="frames"></div></div>
+            <p id="status" class="status" aria-live="polite"></p>
+            <h3 data-i18n="yourOrfs"></h3>
+            <ul id="marks" class="marks"></ul>
+            <div class="bl-toolbar">
+                <button id="check" class="bl-btn" type="button" data-i18n="check"></button>
+                <button id="new" class="bl-btn bl-secondary" type="button" data-i18n="newTask"></button>
+            </div>
+            <p id="feedback" class="bl-feedback" aria-live="polite"></p>
+        </div>
+    </main>
+    <script src="biolab-runtime.js"></script>
+    <script src="logic.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
