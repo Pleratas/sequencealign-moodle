@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Pairwise sequence alignment</title>
+    <link rel="stylesheet" href="biolab-ui.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main id="app" class="bl-app">
+        <h1 class="bl-title" data-i18n="title"></h1>
+        <p class="bl-lead" data-i18n="lead"></p>
+
+        <div class="bl-layout">
+            <div id="input" class="bl-card">
+                <h3 data-i18n="input"></h3>
+                <div class="bl-field">
+                    <label for="seq1" data-i18n="seq1"></label>
+                    <input id="seq1" class="bl-mono" autocomplete="off" spellcheck="false">
+                </div>
+                <div class="bl-field">
+                    <label for="seq2" data-i18n="seq2"></label>
+                    <input id="seq2" class="bl-mono" autocomplete="off" spellcheck="false">
+                </div>
+                <div class="bl-field">
+                    <label for="algorithm" data-i18n="algorithm"></label>
+                    <select id="algorithm">
+                        <option value="nw" data-i18n="nwShort"></option>
+                        <option value="sw" data-i18n="swShort"></option>
+                    </select>
+                </div>
+                <div class="bl-row">
+                    <div class="bl-field">
+                        <label for="match" data-i18n="match"></label>
+                        <input id="match" type="number" min="-10" max="10" step="1">
+                    </div>
+                    <div class="bl-field">
+                        <label for="mismatch" data-i18n="mismatch"></label>
+                        <input id="mismatch" type="number" min="-10" max="10" step="1">
+                    </div>
+                    <div class="bl-field">
+                        <label for="gap" data-i18n="gap"></label>
+                        <input id="gap" type="number" min="-10" max="0" step="1">
+                    </div>
+                </div>
+                <div class="bl-toolbar">
+                    <button id="run" class="bl-btn" type="button" data-i18n="align"></button>
+                    <button id="restore" class="bl-btn bl-secondary" type="button" data-i18n="restore"></button>
+                </div>
+                <p id="error" class="bl-feedback bl-bad" role="alert"></p>
+            </div>
+
+            <section id="result">
+                <div class="bl-explain">
+                    <h3 id="algo-name"></h3>
+                    <p id="algo-text"></p>
+                    <p data-i18n="pathHint"></p>
+                </div>
+
+                <div class="bl-summary">
+                    <div><div class="bl-label" data-i18n="optimalScore"></div><div class="bl-value" id="score"></div></div>
+                    <div><div class="bl-label" data-i18n="identity"></div><div class="bl-value" id="identity"></div></div>
+                    <div><div class="bl-label" data-i18n="scoring"></div><div class="bl-value" id="scoring"></div></div>
+                </div>
+
+                <div class="bl-card">
+                    <h3 data-i18n="alignment"></h3>
+                    <div class="bl-scroll"><pre id="alignment" class="alignment"></pre></div>
+                </div>
+
+                <div class="bl-card">
+                    <h3 data-i18n="matrix"></h3>
+                    <div class="bl-scroll"><table id="matrix" class="dp-matrix"></table></div>
+                    <div class="bl-legend">
+                        <span data-i18n="legendDiag"></span>
+                        <span data-i18n="legendUp"></span>
+                        <span data-i18n="legendLeft"></span>
+                        <span class="legend-path" data-i18n="legendPath"></span>
+                    </div>
+                    <div class="bl-toolbar">
+                        <button id="prev" class="bl-btn bl-secondary" type="button" data-i18n="prev"></button>
+                        <button id="next" class="bl-btn" type="button" data-i18n="next"></button>
+                        <button id="play" class="bl-btn bl-success" type="button" data-i18n="play"></button>
+                        <button id="reset" class="bl-btn bl-secondary" type="button" data-i18n="reset"></button>
+                        <label class="toggle"><input id="all-arrows" type="checkbox"> <span data-i18n="allArrows"></span></label>
+                        <span id="counter" class="bl-pill"></span>
+                    </div>
+                    <p id="step-text" class="step-text" aria-live="polite"></p>
+                </div>
+
+                <div class="bl-card">
+                    <h3 data-i18n="path"></h3>
+                    <div id="path" class="path-display"></div>
+                </div>
+            </section>
+        </div>
+    </main>
+    <script src="biolab-runtime.js"></script>
+    <script src="logic.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>

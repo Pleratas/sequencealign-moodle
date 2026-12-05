@@ -1,0 +1,81 @@
+{
+  "id": "sequence-alignment",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "title": "Pairwise sequence alignment",
+  "description": "Interactive Needleman-Wunsch (global) and Smith-Waterman (local) alignment with the dynamic programming matrix and an animated traceback. Ported from the local_sequencealign plugin of course paper 1.",
+  "language": "en",
+  "authors": ["Justinas Tomkevičius"],
+  "license": "GPL-3.0-or-later",
+  "topics": ["sequence-alignment", "dynamic-programming", "needleman-wunsch", "smith-waterman"],
+  "entry": "index.html",
+  "configSchema": {
+    "type": "object",
+    "required": ["seq1", "seq2", "algorithm"],
+    "properties": {
+      "seq1": {
+        "type": "string",
+        "title": "Sequence 1 (matrix rows)",
+        "description": "DNA or RNA bases A, C, G, T, U.",
+        "default": "GATTACA",
+        "minLength": 1,
+        "maxLength": 40,
+        "pattern": "^[ACGTUacgtu]+$"
+      },
+      "seq2": {
+        "type": "string",
+        "title": "Sequence 2 (matrix columns)",
+        "description": "DNA or RNA bases A, C, G, T, U.",
+        "default": "GCATGCU",
+        "minLength": 1,
+        "maxLength": 40,
+        "pattern": "^[ACGTUacgtu]+$"
+      },
+      "algorithm": {
+        "type": "string",
+        "title": "Algorithm",
+        "description": "nw = Needleman-Wunsch (global), sw = Smith-Waterman (local).",
+        "default": "nw",
+        "enum": ["nw", "sw"]
+      },
+      "match": {
+        "type": "integer",
+        "title": "Match score",
+        "default": 1,
+        "minimum": -10,
+        "maximum": 10
+      },
+      "mismatch": {
+        "type": "integer",
+        "title": "Mismatch score",
+        "default": -1,
+        "minimum": -10,
+        "maximum": 10
+      },
+      "gap": {
+        "type": "integer",
+        "title": "Gap penalty",
+        "default": -1,
+        "minimum": -10,
+        "maximum": 0
+      },
+      "editable": {
+        "type": "boolean",
+        "title": "Students may change the sequences and scores",
+        "default": true
+      },
+      "allowAlgorithmChoice": {
+        "type": "boolean",
+        "title": "Students may switch the algorithm",
+        "default": true
+      },
+      "maxLength": {
+        "type": "integer",
+        "title": "Longest sequence a student may enter",
+        "default": 20,
+        "minimum": 3,
+        "maximum": 40
+      }
+    }
+  }
+}
