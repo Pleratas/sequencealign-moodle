@@ -96,7 +96,7 @@
         var prefill = config.prefillBorders !== false;
         var mode = config.grading === 'strict' ? 'strict' : 'carryForward';
         var state = ctx.state || {};
-        var seed, task, cells, entries, checked, warned = false, saveTimer = null;
+        var restored = false, seed, signature, task, cells, entries, checked, warned = false, saveTimer = null;
 
         function t(key) {
             return STRINGS[lang][key] || STRINGS.en[key] || key;
@@ -124,7 +124,7 @@
         function save() {
             clearTimeout(saveTimer);
             saveTimer = setTimeout(function () {
-                BioLab.saveState({ seed: seed, entries: entries, checked: checked });
+                BioLab.saveState({ seed: seed, task: signature, entries: entries, checked: checked });
             }, 600);
         }
 
@@ -295,11 +295,16 @@
                 mismatch: config.mismatch !== undefined ? config.mismatch : -1,
                 gap: config.gap !== undefined ? config.gap : -2
             };
+            signature = JSON.stringify([task, prefill, mode]);
+            if (saved && saved.task !== signature) {
+                saved = null;   // the teacher changed the task since this state was saved
+            }
             var reference = logic.align(task).scoreMatrix;
             cells = logic.cellsToFill(reference.length, reference[0].length, prefill);
             entries = saved && saved.entries && typeof saved.entries === 'object' ? saved.entries : {};
             checked = !!(saved && saved.checked);
             warned = false;
+            restored = !!saved;
             $('sequences').textContent = task.seq1 + ' / ' + task.seq2;
             $('scoring').textContent = task.match + ' / ' + task.mismatch + ' / ' + task.gap;
             $('feedback').textContent = '';
@@ -329,7 +334,7 @@
             var result = logic.grade(task, entries, mode, prefill, maxScore);
             showResult(result);
             clearTimeout(saveTimer);
-            BioLab.saveState({ seed: seed, entries: entries, checked: true });
+            BioLab.saveState({ seed: seed, task: signature, entries: entries, checked: true });
             BioLab.submitScore({
                 score: result.score,
                 maxScore: maxScore,
@@ -340,7 +345,7 @@
 
         $('new').addEventListener('click', function () {
             start(Math.floor(Math.random() * 1e9), null);
-            BioLab.saveState({ seed: seed, entries: {}, checked: false });
+            BioLab.saveState({ seed: seed, task: signature, entries: {}, checked: false });
         });
 
         $('solution').addEventListener('change', function () {
@@ -348,8 +353,8 @@
         });
 
         start(typeof state.seed === 'number' ? state.seed : Math.floor(Math.random() * 1e9), state);
-        if (typeof state.seed !== 'number') {
-            BioLab.saveState({ seed: seed, entries: {}, checked: false });
+        if (!restored) {
+            BioLab.saveState({ seed: seed, task: signature, entries: {}, checked: false });
         }
     });
 })();

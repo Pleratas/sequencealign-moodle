@@ -102,7 +102,7 @@
         var minCodons = config.minCodons || 4;
         var highlight = config.highlightCodons !== false;
         var state = ctx.state || {};
-        var seed, seq, orfs, codonsByFrame, marks, pending = null, checked, warned = false;
+        var restored = false, seed, signature, seq, orfs, codonsByFrame, marks, pending = null, checked, warned = false;
 
         function t(key) {
             return STRINGS[lang][key] || STRINGS.en[key] || key;
@@ -125,7 +125,7 @@
         $('new').hidden = fixed || config.allowNewTask === false;
 
         function save() {
-            BioLab.saveState({ seed: seed, marks: marks, checked: checked });
+            BioLab.saveState({ seed: seed, task: signature, marks: marks, checked: checked });
         }
 
         function inMark(frame, index) {
@@ -332,10 +332,15 @@
             seq = fixed ? logic.normalise(config.sequence)
                 : logic.randomTask(config.length || 60, frames, minCodons, logic.createRandom(seed));
             orfs = logic.findOrfs(seq, frames, minCodons);
+            signature = JSON.stringify([seq, frames.length, minCodons]);
+            if (saved && saved.task !== signature) {
+                saved = null;   // the teacher changed the task since this state was saved
+            }
             marks = saved && Array.isArray(saved.marks) ? saved.marks.map(function (m) {
                 return { frame: m.frame, startCodon: m.startCodon, stopCodon: m.stopCodon };
             }) : [];
             checked = !!(saved && saved.checked);
+            restored = !!saved;
             pending = null;
             warned = false;
             $('feedback').textContent = '';
@@ -378,7 +383,7 @@
         });
 
         start(typeof state.seed === 'number' ? state.seed : Math.floor(Math.random() * 1e9), state);
-        if (typeof state.seed !== 'number') {
+        if (!restored) {
             save();
         }
     });

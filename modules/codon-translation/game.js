@@ -95,7 +95,7 @@
         var dna = config.display === 'dna';
         var notation = config.notation === 'one' ? 'one' : 'three';
         var state = ctx.state || {};
-        var seed, entries, answers, checked, warned = false, saveTimer = null;
+        var restored = false, seed, signature, entries, answers, checked, warned = false, saveTimer = null;
 
         function t(key) {
             return STRINGS[lang][key] || STRINGS.en[key] || key;
@@ -125,7 +125,7 @@
         function save() {
             clearTimeout(saveTimer);
             saveTimer = setTimeout(function () {
-                BioLab.saveState({ seed: seed, answers: answers, checked: checked });
+                BioLab.saveState({ seed: seed, task: signature, answers: answers, checked: checked });
             }, 600);
         }
 
@@ -213,9 +213,14 @@
             seed = newSeed;
             entries = fixed ? logic.translate(config.sequence) :
                 logic.translate(logic.randomOrf(config.codons || 8, logic.createRandom(seed)));
+            signature = entries.map(function (e) { return e.codon; }).join(' ');
+            if (saved && saved.task !== signature) {
+                saved = null;   // the teacher changed the task since this state was saved
+            }
             answers = saved && Array.isArray(saved.answers) ? saved.answers.slice(0, entries.length) : [];
             checked = !!(saved && saved.checked);
             warned = false;
+            restored = !!saved;
             $('feedback').textContent = '';
             $('feedback').className = 'bl-feedback';
             $('protein-box').hidden = true;
@@ -273,7 +278,7 @@
             var report = logic.score(entries.map(function (e) { return e.aa; }), answers, maxScore);
             showResult(report);
             clearTimeout(saveTimer);
-            BioLab.saveState({ seed: seed, answers: answers, checked: true });
+            BioLab.saveState({ seed: seed, task: signature, answers: answers, checked: true });
             BioLab.submitScore({
                 score: report.score,
                 maxScore: maxScore,
@@ -284,7 +289,7 @@
 
         $('new').addEventListener('click', function () {
             start(Math.floor(Math.random() * 1e9), null);
-            BioLab.saveState({ seed: seed, answers: answers, checked: false });
+            BioLab.saveState({ seed: seed, task: signature, answers: answers, checked: false });
         });
 
         renderTable();
@@ -293,8 +298,8 @@
             $('feedback').className = 'bl-feedback bl-bad';
             $('feedback').textContent = t('noCodons');
             $('check').disabled = true;
-        } else if (typeof state.seed !== 'number') {
-            BioLab.saveState({ seed: seed, answers: [], checked: false });
+        } else if (!restored) {
+            BioLab.saveState({ seed: seed, task: signature, answers: [], checked: false });
         }
     });
 })();
