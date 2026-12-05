@@ -21,7 +21,7 @@ from pathlib import Path
 from urllib.parse import unquote, urlparse
 
 from . import paths
-from .package import RUNTIME, default_config, validate_package
+from .package import SHARED_FILES, default_config, validate_package
 
 mimetypes.add_type("text/javascript", ".js")
 mimetypes.add_type("text/javascript", ".mjs")
@@ -59,8 +59,8 @@ class PreviewHandler(BaseHTTPRequestHandler):
             relative = path[len("/module/"):]
             origin = f"http://{self.headers.get('Host', 'localhost')}"
             extra = {"Content-Security-Policy": module_csp(origin)}
-            if relative == RUNTIME:  # always serve the current SDK runtime, as pack does
-                return self._send_file(paths.sdk_file(RUNTIME), headers=extra)
+            if relative in SHARED_FILES:  # always serve the current SDK files, as pack does
+                return self._send_file(paths.sdk_file(relative), headers=extra)
             return self._send_file(self.module_dir / relative, root=self.module_dir, headers=extra)
         self.send_error(HTTPStatus.NOT_FOUND)
 

@@ -1,0 +1,255 @@
+/*
+ * BioLab shared user interface styles (optional).
+ *
+ * A package that links this file gets a consistent look with the other BioLab
+ * modules; "biolab pack" replaces it with the current SDK version.
+ */
+
+:root {
+    --bl-primary: #0f6e8c;
+    --bl-primary-dark: #0b5268;
+    --bl-text: #1f2937;
+    --bl-muted: #64748b;
+    --bl-border: #d8dee4;
+    --bl-surface: #f8fafc;
+    --bl-ok: #15803d;
+    --bl-ok-bg: #dcfce7;
+    --bl-bad: #b91c1c;
+    --bl-bad-bg: #fee2e2;
+    --bl-radius: 12px;
+    --bl-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--bl-text);
+    background: #ffffff;
+    line-height: 1.45;
+}
+
+.bl-app {
+    padding: 12px 16px 20px;
+}
+
+.bl-layout {
+    display: grid;
+    grid-template-columns: 300px minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+}
+
+@media (max-width: 860px) {
+    .bl-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+.bl-card {
+    background: #ffffff;
+    border: 1px solid var(--bl-border);
+    border-radius: var(--bl-radius);
+    padding: 16px 18px;
+    margin-bottom: 16px;
+}
+
+.bl-card h2,
+.bl-card h3 {
+    margin: 0 0 10px;
+}
+
+h1.bl-title {
+    font-size: 22px;
+    margin: 0 0 6px;
+}
+
+.bl-lead {
+    color: var(--bl-muted);
+    margin: 0 0 14px;
+}
+
+.bl-explain {
+    background: linear-gradient(135deg, #eef6ff, #f8fbff);
+    border-left: 5px solid #2563eb;
+    border-radius: var(--bl-radius);
+    padding: 12px 16px;
+    margin-bottom: 16px;
+}
+
+.bl-explain h3 {
+    margin: 0 0 6px;
+    color: #1e3a8a;
+    font-size: 16px;
+}
+
+.bl-explain p {
+    margin: 0 0 4px;
+}
+
+.bl-field {
+    margin-bottom: 12px;
+}
+
+.bl-field label {
+    display: block;
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 4px;
+}
+
+.bl-field input,
+.bl-field select,
+.bl-field textarea {
+    width: 100%;
+    padding: 6px 8px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font: inherit;
+}
+
+.bl-field textarea,
+.bl-field input.bl-mono {
+    font-family: var(--bl-mono);
+    text-transform: uppercase;
+}
+
+.bl-row {
+    display: flex;
+    gap: 8px;
+}
+
+.bl-row > * {
+    flex: 1;
+}
+
+.bl-btn {
+    display: inline-block;
+    padding: 7px 14px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--bl-primary);
+    color: #ffffff;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.bl-btn:hover {
+    background: var(--bl-primary-dark);
+}
+
+.bl-btn:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+.bl-btn.bl-secondary {
+    background: #e2e8f0;
+    color: var(--bl-text);
+}
+
+.bl-btn.bl-success {
+    background: var(--bl-ok);
+}
+
+.bl-toolbar {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin: 10px 0;
+}
+
+.bl-pill {
+    display: inline-block;
+    background: #eef6ff;
+    color: #1e3a8a;
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+.bl-summary {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+}
+
+.bl-summary > div {
+    background: #eef6ff;
+    border-radius: 10px;
+    padding: 8px 14px;
+    min-width: 140px;
+}
+
+.bl-summary .bl-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: #475569;
+}
+
+.bl-summary .bl-value {
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.bl-feedback {
+    border-radius: 8px;
+    padding: 8px 12px;
+    margin: 10px 0;
+}
+
+.bl-feedback.bl-ok {
+    background: var(--bl-ok-bg);
+    color: var(--bl-ok);
+}
+
+.bl-feedback.bl-bad {
+    background: var(--bl-bad-bg);
+    color: var(--bl-bad);
+}
+
+.bl-feedback:empty {
+    display: none;
+}
+
+.bl-sequence {
+    font-family: var(--bl-mono);
+    font-size: 18px;
+    letter-spacing: 2px;
+    word-break: break-all;
+}
+
+/* Nucleotide colours shared by all modules. */
+.base-a { background: #dcfce7; }
+.base-t { background: #fee2e2; }
+.base-g { background: #fef3c7; }
+.base-c { background: #dbeafe; }
+.base-u { background: #ede9fe; }
+
+.bl-legend {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-size: 13px;
+    margin: 8px 0;
+}
+
+.bl-legend span {
+    background: #f1f5f9;
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-weight: 600;
+}
+
+.bl-scroll {
+    overflow-x: auto;
+    padding-bottom: 6px;
+}

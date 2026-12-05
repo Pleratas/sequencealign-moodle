@@ -83,6 +83,22 @@ def test_pack_is_reproducible_and_injects_runtime(template_module, tmp_path):
     assert validate_package(first).valid
 
 
+def test_shared_stylesheet_is_checked_and_injected(template_module, tmp_path):
+    index = template_module / "index.html"
+    index.write_text(index.read_text(encoding="utf-8").replace(
+        '<link rel="stylesheet" href="style.css">',
+        '<link rel="stylesheet" href="biolab-ui.css"><link rel="stylesheet" href="style.css">'),
+        encoding="utf-8")
+    result = validate_package(template_module)
+    assert result.valid and [w.code for w in result.warnings] == ["ui-missing"]
+    (template_module / "biolab-ui.css").write_text("/* old */", encoding="utf-8")
+    assert [w.code for w in validate_package(template_module).warnings] == ["ui-outdated"]
+    output, result = pack(template_module, tmp_path)
+    assert result.warnings == []
+    with zipfile.ZipFile(output) as archive:
+        assert archive.read("biolab-ui.css") == paths.sdk_file("biolab-ui.css").read_bytes()
+
+
 def test_pack_refuses_invalid_package(template_module, tmp_path):
     edit_manifest(template_module, lambda m: m.update(id="Not Valid"))
     output, result = pack(template_module, tmp_path)

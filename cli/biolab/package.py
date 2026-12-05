@@ -28,6 +28,9 @@ from .schema import Issue, validate, unsupported_keywords
 
 MANIFEST = "manifest.json"
 RUNTIME = "biolab-runtime.js"
+UI_CSS = "biolab-ui.css"
+# SDK files that pack refreshes: the runtime always, the shared stylesheet if the package uses it.
+SHARED_FILES = (RUNTIME, UI_CSS)
 
 ALLOWED_EXTENSIONS = {
     ".html", ".js", ".css", ".json", ".svg", ".png", ".jpg", ".jpeg",
@@ -166,6 +169,13 @@ def check_files(files: Dict[str, bytes], manifest: Optional[dict], result: Valid
     elif files[RUNTIME] != paths.sdk_file(RUNTIME).read_bytes():
         result.add(Issue("runtime-outdated", "/", f"{RUNTIME} differs from the SDK version (biolab pack replaces it).",
                          severity="warning", file=RUNTIME))
+    uses_ui = any(UI_CSS.encode() in data for name, data in files.items() if name.endswith(".html"))
+    if uses_ui and UI_CSS not in files:
+        result.add(Issue("ui-missing", "/", f"{UI_CSS} is linked but missing (biolab pack adds it automatically).",
+                         severity="warning"))
+    if UI_CSS in files and files[UI_CSS] != paths.sdk_file(UI_CSS).read_bytes():
+        result.add(Issue("ui-outdated", "/", f"{UI_CSS} differs from the SDK version (biolab pack replaces it).",
+                         severity="warning", file=UI_CSS))
 
     entry = (manifest or {}).get("entry")
     if isinstance(entry, str):
@@ -181,7 +191,7 @@ def check_text_file(name: str, suffix: str, data: bytes, result: ValidationResul
     except UnicodeDecodeError:
         result.add(Issue("encoding", "/", "Text files must be UTF-8 encoded.", file=name))
         return
-    if name == RUNTIME:
+    if name in SHARED_FILES:
         return
     patterns = {".html": EXTERNAL_HTML, ".css": EXTERNAL_CSS}.get(suffix, EXTERNAL_JS)
     if patterns.search(text) or (suffix == ".html" and EXTERNAL_CSS.search(text)):

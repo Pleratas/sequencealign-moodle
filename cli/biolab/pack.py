@@ -7,7 +7,7 @@ from pathlib import Path
 from typing import Optional, Tuple
 
 from . import paths
-from .package import RUNTIME, ValidationResult, read_package_files, validate_package
+from .package import RUNTIME, UI_CSS, ValidationResult, read_package_files, validate_package
 
 # Fixed timestamp makes archives reproducible: the same sources give the same bytes.
 FIXED_DATE = (2026, 1, 1, 0, 0, 0)
@@ -18,10 +18,13 @@ def pack(source: Path, out_dir: Path, output: Optional[Path] = None) -> Tuple[Op
     files = read_package_files(source)
     # The package always ships the runtime of the SDK that packed it.
     files[RUNTIME] = paths.sdk_file(RUNTIME).read_bytes()
+    entry_text = b"".join(data for name, data in files.items() if name.endswith(".html"))
+    if UI_CSS in files or UI_CSS.encode() in entry_text:
+        files[UI_CSS] = paths.sdk_file(UI_CSS).read_bytes()
 
     result = validate_package(source)
     # Runtime warnings are resolved by the injection above.
-    result.warnings = [w for w in result.warnings if w.code not in ("runtime-missing", "runtime-outdated")]
+    result.warnings = [w for w in result.warnings if w.code not in ("runtime-missing", "runtime-outdated", "ui-missing", "ui-outdated")]
     if not result.valid:
         return None, result
 
