@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="__LANGUAGE__">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>__TITLE__</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main id="app" class="biolab-module">
+        <h1>__TITLE__</h1>
+        <p class="intro">Estimate the GC content of the DNA sequence below.</p>
+        <pre id="sequence" class="sequence"></pre>
+        <label for="answer">GC content (%)</label>
+        <input id="answer" type="number" min="0" max="100" step="1">
+        <button id="check" type="button">Check</button>
+        <p id="feedback" class="feedback" aria-live="polite"></p>
+    </main>
+    <script src="biolab-runtime.js"></script>
+    <script src="logic.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
